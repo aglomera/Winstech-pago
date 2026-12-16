@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Winstech — MVP</title>
+<meta name="claude:search" content="Protótipo interativo do app Winstech, uma carteira inteligente de recebimentos com Pix, crédito e débito por aproximação e escolha do banco via Open Finance. Tem dashboard, bancos conectados, cobrança em três etapas, pagamento aprovado e extrato. Visual de app bancário fintech em azul e navy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#E9EEF7;--app:#F4F7FC;--card:#fff;--ink:#0B1B3B;--mut:#6B7A99;--line:#E3E9F4;--blue:#1556F0;--navy:#0A1F44;--ok:#12A150;--okbg:#E3F6EC;--warn:#C77700;--warnbg:#FFF1DA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#050B18;--app:#0B1428;--card:#121C35;--ink:#EAF0FF;--mut:#8D9BBA;--line:#1E2A47;--okbg:#0F2C20;--warnbg:#33260D}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#050B18;--app:#0B1428;--card:#121C35;--ink:#EAF0FF;--mut:#8D9BBA;--line:#1E2A47;--okbg:#0F2C20;--warnbg:#33260D}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.phone{width:100%;max-width:390px;height:100%;max-height:800px;background:var(--app);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){.phone{border-radius:38px;border:8px solid var(--navy);box-shadow:0 30px 80px rgba(10,31,68,.35)}}
+#v{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,p{margin:0}h3{font-size:15px}small{color:var(--mut);font-size:12px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:-.3px}
+.mk{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2E7BFF,#1040C8);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.ic{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.hero{background:linear-gradient(135deg,#1556F0,#0A2F9E);color:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 24px rgba(21,86,240,.3)}
+.hero small{color:rgba(255,255,255,.8)}.hero .big{font-size:31px;font-weight:800;letter-spacing:-.8px}
+.up{font-size:12px;color:#9BF0C3}
+.mini{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;margin-top:8px}
+.mini b{display:block;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row a{color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qa button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.qa i{width:38px;height:38px;border-radius:12px;background:#E7EFFF;color:var(--blue);display:grid;place-items:center}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0;padding-bottom:0}.li:first-child{padding-top:0}
+.lg{width:40px;height:40px;border-radius:12px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:11px;flex:none}
+.grow{flex:1;min-width:0}.grow b{display:block;font-size:14px}
+.r{text-align:right}.r b{font-size:14px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--okbg);color:var(--ok);margin-top:3px}.pill.w{background:var(--warnbg);color:var(--warn)}
+.btn{width:100%;background:var(--blue);color:#fff;border-radius:14px;padding:15px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(21,86,240,.28)}
+.btn:disabled{opacity:.4;box-shadow:none}.btn.g{background:var(--card);color:var(--blue);border:1px solid var(--line);box-shadow:none}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.radio.on{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px var(--card)}
+.tag{font-size:10px;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:99px;padding:2px 8px;margin-left:6px}
+.amt{text-align:center;font-size:40px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
+.keys button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 0;font-size:22px;font-weight:600}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;width:100%}
+.opt i{width:44px;height:44px;border-radius:12px;background:#E7EFFF;color:var(--blue);display:grid;place-items:center;flex:none}
+.kv{display:flex;justify-content:space-between;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span{color:var(--mut)}
+.chk{width:84px;height:84px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:14px auto;box-shadow:0 0 0 12px var(--okbg)}
+.qr{background:#fff;border-radius:16px;padding:14px;width:200px;margin:6px auto}
+.nfc{width:120px;height:120px;border-radius:50%;background:#E7EFFF;color:var(--blue);display:grid;place-items:center;margin:20px auto;animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(21,86,240,.35)}100%{box-shadow:0 0 0 36px rgba(21,86,240,0)}}
+.c{text-align:center}.pb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2E7BFF,#12A150)}.sec{display:flex;gap:8px;align-items:flex-start;color:var(--mut);font-size:11px;line-height:1.4}
+#tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding:8px 0 10px}
+#tabs button{flex:1;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}#tabs button.on{color:var(--blue)}
+#t{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}#t.on{opacity:1}
+</style></head>
+<body>
+<div class="phone"><div id="v"></div><nav id="tabs"></nav><div id="t"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const P={home:"M3 11l9-8 9 8v10H3z",down:"M12 3v12m0 0l-4-4m4 4l4-4M4 21h16",doc:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",bank:"M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18",qr:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-4",card:"M3 6h18v12H3zM3 10h18",nfc:"M8 8a6 6 0 010 8M12 6a9 9 0 010 12M16 4a12 12 0 010 16",tr:"M7 7h13l-3-3M17 17H4l3 3",check:"M5 12l5 5 9-10",back:"M15 5l-7 7 7 7",x:"M6 6l12 12M18 6L6 18",sh:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",plus:"M12 5v14M5 12h14"};
+const I=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
+const BANKS=[{id:'nu',n:'Nubank',c:'#820AD1',l:'nu',a:'Agência 0001 •••• 4832'},{id:'inter',n:'Banco Inter',c:'#FF7A00',l:'inter',a:'Agência 0001 •••• 9210'},{id:'itau',n:'Itaú',c:'#0B3D91',l:'Itaú',a:'Agência 0123 •••• 6721'}];
+const S={screen:'home',amt:0,method:'pix',main:'nu',dest:'nu',extra:0,added:0,tx:[{t:'Venda no crédito',b:'nu',v:32000,s:'Liquidado'},{t:'Venda no débito',b:'inter',v:8500,s:'Pendente'},{t:'Recebimento Pix',b:'itau',v:15000,s:'Liquidado'}]};
+const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const bk=id=>BANKS.find(b=>b.id==id);
+const img=(id,t)=>`<img src="logos/${id}.png" alt="" style="width:100%;height:100%;object-fit:cover;grid-area:1/1" onload="this.nextSibling.remove()" onerror="this.remove()"><span style="grid-area:1/1">${t}</span>`;
+const logo=b=>`<div class="lg" style="background:${b.c};overflow:hidden">${img(b.id,b.l)}</div>`;
+const ML={pix:'Pix',credit:'Crédito',debit:'Débito'};
+const A=window.Android;
+const PIX_MS=6000;
+const avisar=(t,b)=>A?A.showNotification(t,b):toast(t+': '+b);
+const nfcState=()=>!A?'web':!A.nfcSupported()?'none':!A.nfcEnabled()?'off':'on';
+const nfcMsg={on:'Aproxime o cartão ou celular do cliente na parte de trás deste aparelho',off:'O NFC está desligado neste aparelho',none:'Este aparelho não possui NFC',web:'Aguardando cliente…'};
+ window.onPaymentResult=(approved,response)=>{if(!S.nativeStarted)return;S.nativeStarted=false;let r={};try{r=JSON.parse(response)}catch(e){}if(approved){S.res=r;approve()}else{toast(r.code?'Recusado ('+r.code+')':'Pagamento recusado');go('home')}};
+ window.onPaymentError=reason=>{if(!S.nativeStarted)return;S.nativeStarted=false;toast(reason||'Falha no pagamento');go('home')};
+window.onResumeApp=()=>{if(S.screen=='pay'&&S.method!='pix')render()};
+window.onBackKey=()=>{if(S.screen=='home')return false;go('home');return true};
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`;
+const go=(s,o)=>{clearTimeout(S.tm);Object.assign(S,o||{});S.screen=s;if(s!='pay')S.nativeStarted=false;else S.res=null;render()};
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1900)};
+const head=(t,back)=>`<div class="top"><button class="ic" onclick="go('${back}')">${I('back',18)}</button><b>${t}</b><button class="ic" onclick="go('home')">${I('x',18)}</button></div>`;
+const txRow=t=>{const b=bk(t.b);return `<div class="li">${logo(b)}<div class="grow"><b>${t.t}</b><small>${b.n}</small></div><div class="r"><b>${brl(t.v)}</b><br><span class="pill ${t.s=='Pendente'?'w':''}">${t.s}</span></div></div>`};
+const bankList=(sel,fn)=>BANKS.map(b=>`<button class="li" style="width:100%;text-align:left" onclick="${fn}('${b.id}')">${logo(b)}<div class="grow"><b>${b.n}${S.main==b.id?'<span class="tag">Principal</span>':''}</b><small>${b.a}</small></div><div class="radio ${sel==b.id?'on':''}"></div></button>`).join('');
+function qr(){let r='',n=25,sd=S.amt+7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const f=(x,y)=>{for(const[a,b]of[[0,0],[n-7,0],[0,n-7]]){const dx=x-a,dy=y-b;if(dx>=0&&dx<7&&dy>=0&&dy<7)return(dx==0||dx==6||dy==0||dy==6||(dx>1&&dx<5&&dy>1&&dy<5))?1:0}return null};
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=f(x,y);if(v===null)v=rnd()>.52?1:0;if(v)r+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+return `<svg viewBox="0 0 ${n} ${n}" fill="#0B1B3B" shape-rendering="crispEdges">${r}</svg>`}
+function key(d){S.amt=d=='b'?Math.floor(S.amt/10):Math.min(S.amt*(d=='00'?100:10)+(d=='00'?0:+d),9999999);$('#amt').textContent=brl(S.amt);$('#cont').disabled=!S.amt}
+function approve(){S.tx.unshift({t:S.method=='pix'?'Recebimento Pix':S.method=='credit'?'Venda no crédito':'Venda no débito',b:S.dest,v:S.amt,s:S.method=='pix'?'Liquidado':'Pendente'});S.extra+=S.amt;S.added++;avisar(S.method=='pix'?'Pix recebido':'Pagamento aprovado',(S.method=='pix'?'':ML[S.method]+' · ')+brl(S.amt)+' · '+bk(S.dest).n);go('ok')}
+function connect(){if(BANKS.length>3)return toast('Limite do MVP: 4 bancos');BANKS.push({id:'bra',n:'Bradesco',c:'#CC092F',l:'bra',a:'Agência 1234 •••• 0558'});toast('Bradesco conectado via Open Finance');render()}
+const R={
+home:()=>{const b=bk(S.main);return `
+<div class="top"><div class="brand"><div class="mk" style="overflow:hidden">${img('winstech','W')}</div>Winstech</div><div class="av">F</div></div>
+<div><small>Bem-vindo de volta</small><h1 style="font-size:24px;letter-spacing:-.5px">Olá, Fernando</h1></div>
+<div class="hero"><small>Total recebido este mês</small><div class="big">${brl(845000+S.extra)}</div><span class="up">▲ 12,5% em relação ao mês anterior</span>
+<div class="mini"><div><small>Transações</small><b>${126+S.added}</b></div><div><small>A receber</small><b>R$ 1.280</b></div></div></div>
+<h3>O que deseja fazer?</h3>
+<div class="qa"><button onclick="go('rcv1',{amt:0,method:'credit'})"><i>${I('card')}</i>Cobrar cartão</button><button onclick="go('rcv1',{amt:0,method:'pix'})"><i>${I('qr')}</i>Cobrar Pix</button><button onclick="toast('Transferências chegam na v2')"><i>${I('tr')}</i>Transferir</button></div>
+<div class="row"><h3>Banco de recebimento</h3><a onclick="go('banks')">Gerenciar</a></div>
+<div class="card"><div class="li" style="border:0;padding:0">${logo(b)}<div class="grow"><b>${b.n}</b><small>Conta principal</small></div><span class="pill">Ativo</span></div><small style="display:block;margin-top:10px">Seus próximos recebimentos serão direcionados para esta conta.</small></div>
+<h3>Últimas movimentações</h3><div class="card">${S.tx.slice(0,4).map(txRow).join('')}</div>`},
+banks:()=>`
+<div class="top"><h2 style="font-size:20px">Bancos · Open Finance</h2></div>
+<div class="row"><h3>Minhas contas</h3><span class="pill">${BANKS.length} conectadas</span></div>
+<div class="card">${bankList(S.main,'setMain')}</div>
+<button class="btn" onclick="connect()">+ Conectar novo banco</button>
+<div class="sec">${I('sh',18)}<span>Conexão realizada mediante autorização do usuário no fluxo seguro do Open Finance.</span></div>`,
+rcv1:()=>`${head('Nova cobrança','home')}
+<h3 class="c" style="margin-top:14px">Quanto deseja receber?</h3>
+<div class="amt" id="amt">${brl(S.amt)}</div><small class="c">Valor da cobrança</small>
+<div class="keys">${[1,2,3,4,5,6,7,8,9,'00',0,'b'].map(k=>`<button onclick="key('${k}')">${k=='b'?'⌫':k}</button>`).join('')}</div>
+<button class="btn" id="cont" ${S.amt?'':'disabled'} onclick="go('rcv2')">Continuar</button>`,
+rcv2:()=>`${head('Como seu cliente deseja pagar?','rcv1')}
+<div class="c"><div class="amt" style="font-size:30px;margin:4px 0">${brl(S.amt)}</div></div>
+<button class="opt" onclick="go('rcv3',{method:'pix'})"><i>${I('qr')}</i><div class="grow"><b>Pix</b><span class="tag">Rápido</span><br><small>Pagamento instantâneo por QR Code.</small></div></button>
+<button class="opt" onclick="go('rcv3',{method:'credit'})"><i>${I('card')}</i><div class="grow"><b>Cartão de crédito</b><br><small>Aproxime o cartão ou dispositivo.</small></div></button>
+<button class="opt" onclick="go('rcv3',{method:'debit'})"><i>${I('nfc')}</i><div class="grow"><b>Cartão de débito</b><br><small>Pagamento por aproximação NFC.</small></div></button>`,
+rcv3:()=>`${head('Onde deseja receber?','rcv2')}
+<small>Escolha a conta que receberá este pagamento.</small>
+<div class="card">${bankList(S.dest,'setDest')}</div>
+<div class="card">${kv('Forma',ML[S.method])}${kv('Valor da cobrança',brl(S.amt))}${kv('Destino',bk(S.dest).n)}</div>
+<button class="btn" style="margin-top:auto" onclick="go('pay')">Confirmar e cobrar</button>`,
+ pay:()=>{const pix=S.method=='pix',st=pix?'pix':nfcState();if(!pix&&A&&st=='on'&&!S.nativeStarted){S.nativeStarted=true;setTimeout(()=>A.startPayment(S.amt),0)}return `<div class="c" style="margin-top:6px"><h3>${pix?'Escaneie para pagar':'Aproxime o cartão ou dispositivo'}</h3><div class="amt">${brl(S.amt)}</div><small>${pix?'Destino: '+bk(S.dest).n+' · aguardando cliente…':nfcMsg[st]}</small></div>
+${pix?`<div class="qr">${qr()}</div>`:`<div class="nfc">${I('nfc',54)}</div>`}
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">${pix?`<div><small style="display:block;text-align:center;margin-bottom:8px">Confirmando pagamento automaticamente…</small><div class="pb"><i id="pf"></i></div></div>`:st=='web'?`<button class="btn" onclick="approve()">Simular aproximação (teste no navegador)</button>`:st=='off'?`<button class="btn" onclick="A.openNfcSettings()">Ativar NFC</button>`:''}<button class="btn g" onclick="go('home')">Cancelar</button></div>`},
+ok:()=>`<div class="c"><div class="chk">${I('check',42)}</div><h2 style="color:var(--ok)">Pagamento aprovado!</h2><div class="amt" style="font-size:32px">${brl(S.amt)}</div><small>Transação realizada com sucesso.</small></div>
+<div class="card">${kv('Método',ML[S.method])}${S.method!='pix'?kv('Cartão',S.res?S.res.cartao:'•••• 4832')+(S.res?kv('Autorização',S.res.authCode+' (simulada)'):''):''}${kv('Banco de destino',bk(S.dest).n)}${kv('Status',S.method=='pix'?'Aprovado':'Aprovado · a liquidar')}</div>
+<div class="card"><div class="li" style="border:0;padding:0">${logo(bk(S.dest))}<div class="grow"><small>Destino do recebimento</small><b>${bk(S.dest).n}</b></div></div></div>
+<button class="btn" style="margin-top:auto" onclick="go('rcv1',{amt:0})">Nova cobrança</button><button class="btn g" onclick="toast('Comprovante copiado')">Compartilhar comprovante</button>`,
+stmt:()=>`<h2 style="font-size:20px">Extrato</h2>
+<div class="card row"><b>Dezembro de 2026</b><small>▾ Filtrar</small></div>
+<div class="card c" style="background:#E7EFFF;border:0"><small style="color:#3A5BA8">TOTAL LÍQUIDO NO PERÍODO</small><div style="font-size:28px;font-weight:800;color:#0A2F9E">${brl(582000+S.extra)}</div></div>
+<div class="card">${S.tx.map(txRow).join('')}</div>`};
+function setMain(id){S.main=id;S.dest=id;render()}function setDest(id){S.dest=id;render()}
+const TABS=[['home','Início','home',"go('home')"],['rcv1','Receber','down',"go('rcv1',{amt:0})"],['stmt','Extrato','doc',"go('stmt')"],['banks','Bancos','bank',"go('banks')"]];
+$('#tabs').innerHTML=TABS.map(t=>`<button data-s="${t[0]}" onclick="${t[3]}">${I(t[2])}${t[1]}</button>`).join('');
+function startPix(){const f=document.getElementById('pf');if(!f)return;f.style.transition='width '+PIX_MS+'ms linear';requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.width='100%'}));S.tm=setTimeout(()=>{if(S.screen=='pay')approve()},PIX_MS)}
+function render(){const s=S.screen,flow=/^(rcv|pay|ok)/.test(s);$('#v').innerHTML=R[s]();$('#v').scrollTop=0;if(S.screen=='pay'&&S.method=='pix')startPix();if(A){try{S.screen=='pay'&&S.method!='pix'&&nfcState()=='on'?A.startNfc():A.stopNfc()}catch(e){}}$('#tabs').style.display=flow?'none':'flex';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
+render();
+</script></body></html>

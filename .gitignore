@@ -1,0 +1,8 @@
+# Chave privada real do servidor: nunca publicar
+server-key.pem
+*.pem
+!server-key.example.pem
+
+# Builds e temporários
+*.apk
+__pycache__/
